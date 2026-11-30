@@ -4,8 +4,11 @@
  * and, for the cover, on the page it applies to.
  */
 
-/* Home, Reels and Explore pages: everything in <main> but the card. */
-html.tbf-ig-cover main > *:not(.tbf-placeholder) {
+/* Home, Reels and Explore pages: everything in <main> but the card. On
+ * Explore, the search box stays and the rest of its box goes. */
+html.tbf-ig-cover:not(.tbf-ig-search-kept) main > *:not(.tbf-placeholder),
+html.tbf-ig-cover.tbf-ig-search-kept main > *:not(:has(.tbf-ig-search), .tbf-ig-search, .tbf-placeholder),
+html.tbf-ig-cover.tbf-ig-search-kept :has(> .tbf-ig-search) > *:not(.tbf-ig-search, .tbf-placeholder) {
   display: none !important;
 }
 
@@ -19,12 +22,13 @@ html.tbf-ig-cover main > *:not(.tbf-placeholder) {
   background: rgb(var(--ig-secondary-background, 250, 250, 250));
 }
 
-/* The Reels and Explore entries in the side menu. */
+/* The Reels entry in the side menu. The Search entry opens Explore, and
+ * stays: the search box there is kept. */
 html.tbf-ig-reels a[href="/reels/"],
-html.tbf-ig-explore a[href="/explore/"],
-/* Reels in the home feed, and the Stories tray found by instagram.js. */
-html.tbf-ig-home.tbf-ig-reels main article:has(a[href*="/reel/"]),
-html.tbf-ig-home .tbf-ig-tray {
+/* Reels in the home feed: every video there is a reel, though its post links
+ * to /p/. The Stories tray at the top of home. */
+html.tbf-ig-home.tbf-ig-reels main article:has(video, a[href*="/reel/"]),
+html.tbf-ig-home.tbf-ig-stories [data-pagelet="story_tray"] {
   display: none !important;
 }
 

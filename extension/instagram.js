@@ -41,14 +41,30 @@
     return null;
   }
 
-  // A link to a reel in the swipe feed opens it as a single post, so a reel
-  // someone sends still plays without the swipe to the next one. Only for the
-  // address the tab opened with: the swipe feed shows each reel's address as
-  // it plays. Only once the switches are read: leaving can't be undone.
-  const openedAt = location.pathname;
+  // A link to a reel opens it as a single post (/p/<id>/), so a reel
+  // someone sends still plays without the swipe to the next one. Signed in,
+  // Instagram turns /reel/<id>/ into the swipe feed, so both addresses go.
+  // A reel's address that follows another swipe feed address is the user
+  // swiping, which stays covered. Only once the switches are read: leaving the
+  // page can't be undone. Not twice for one reel within seconds, in case
+  // Instagram ever sends /p/ back.
+  const REEL_KEY = "tbf_ig_reel_opened";
+  let lastPath = null;
   function leaveReels() {
-    const match = openedAt.match(/^\/reels\/([\w-]+)\/?$/);
-    if (settingsRead && settings.instagramReels && match && location.pathname === openedAt) location.replace("/reel/" + match[1] + "/");
+    if (!settingsRead) return;
+    const p = location.pathname;
+    const match = p.match(/^\/reels?\/([\w-]+)\/?$/);
+    const swiping = lastPath !== null && /^\/reels(\/|$)/.test(lastPath);
+    lastPath = p;
+    if (!settings.instagramReels || !match || swiping) return;
+    try {
+      const [id, at] = (sessionStorage.getItem(REEL_KEY) ?? "").split(" ");
+      if (id === match[1] && Date.now() - Number(at) < 5000) return;
+      sessionStorage.setItem(REEL_KEY, match[1] + " " + Date.now());
+    } catch (e) {
+      /* storage disabled: redirect anyway */
+    }
+    location.replace("/p/" + match[1] + "/");
   }
 
   function element(tag, className, text) {
@@ -65,8 +81,20 @@
     Explore: ["Explore hidden", "Take Back Focus is keeping Explore out of the way. Search still works. To browse Explore, turn it on in its menu in the toolbar."],
   };
 
-  // The card must be a direct child of <main>: instagram.css hides every
-  // other one. The Stories viewer has no <main>, so it is covered whole.
+  // Instagram's Search entry opens Explore, with the search box above the
+  // grid. The box that holds both gets the card in place of everything but
+  // the search box. Null until the search box is there.
+  function exploreSearch() {
+    const main = document.querySelector("main");
+    let box = main?.querySelector('input:not([type="hidden"], [type="file"], [type="checkbox"], [type="radio"], [type="password"])');
+    if (!box) return null;
+    while (box.parentElement !== main && !box.parentElement.querySelector('a[href*="/p/"], a[href*="/reel/"]')) box = box.parentElement;
+    return box;
+  }
+
+  // The card must be a direct child of <main> (or of the Explore box):
+  // instagram.css hides every other one. The Stories viewer has no <main>, so
+  // it is covered whole.
   function ensureCard(page) {
     let card = document.querySelector(".tbf-placeholder");
     if (card && card.dataset.page !== page) {
@@ -74,6 +102,13 @@
       card = null;
     }
     let parent = document.querySelector("main");
+    const search = page === "Explore" ? exploreSearch() : null;
+    for (const el of document.querySelectorAll(".tbf-ig-search")) if (el !== search) el.classList.remove("tbf-ig-search");
+    if (search) {
+      search.classList.add("tbf-ig-search");
+      parent = search.parentElement;
+    }
+    document.documentElement.classList.toggle("tbf-ig-search-kept", !!search);
     if (page === "Stories") {
       parent = document.querySelector(".tbf-overlay");
       if (!parent && document.body) {
@@ -82,8 +117,9 @@
       }
     }
     if (!parent) return;
+    const place = (card) => (search ? search.after(card) : parent.prepend(card));
     if (card) {
-      if (card.parentElement !== parent) parent.prepend(card);
+      if (card.parentElement !== parent || (search && card.previousElementSibling !== search)) place(card);
       return;
     }
     card = element("div", "tbf-placeholder tbf-card");
@@ -98,11 +134,13 @@
       });
       card.append(button);
     }
-    parent.prepend(card);
+    place(card);
     pauseMedia();
   }
 
   function removeCard() {
+    document.documentElement.classList.remove("tbf-ig-search-kept");
+    for (const el of document.querySelectorAll(".tbf-ig-search")) el.classList.remove("tbf-ig-search");
     document.querySelector(".tbf-placeholder")?.remove();
     document.querySelector(".tbf-overlay")?.remove();
   }
@@ -119,22 +157,6 @@
     true
   );
 
-  // The Stories tray has no name of its own: it is the largest box around a
-  // Stories link on home that links nowhere else and holds no post.
-  function markStoriesTray() {
-    for (const tray of document.querySelectorAll(".tbf-ig-tray")) tray.classList.remove("tbf-ig-tray");
-    const main = document.querySelector("main");
-    if (!settings.instagramStories || location.pathname !== "/" || !main) return;
-    const onlyStories = (box) =>
-      !box.querySelector("article") && [...box.querySelectorAll("a")].every((a) => a.getAttribute("href")?.startsWith("/stories/"));
-    for (const link of main.querySelectorAll('a[href^="/stories/"]')) {
-      if (link.closest("article, .tbf-ig-tray")) continue;
-      let tray = null;
-      for (let box = link.parentElement; box !== main && onlyStories(box); box = box.parentElement) tray = box;
-      tray?.classList.add("tbf-ig-tray");
-    }
-  }
-
   function apply() {
     const root = document.documentElement;
     const page = coveredPage();
@@ -143,8 +165,7 @@
     else removeCard();
     root.classList.toggle("tbf-ig-home", location.pathname === "/");
     root.classList.toggle("tbf-ig-reels", settings.instagramReels);
-    root.classList.toggle("tbf-ig-explore", settings.instagramExplore);
-    if (document.body) markStoriesTray();
+    root.classList.toggle("tbf-ig-stories", settings.instagramStories);
     leaveReels();
   }
 

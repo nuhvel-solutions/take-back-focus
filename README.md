@@ -19,12 +19,15 @@ without a reload.
   and the creator's tiles at the end, and autoplay of the next video (the
   countdown is cancelled; a playlist you picked plays on). Comments have a
   switch too, off by default.
-- **Instagram Reels, Explore and Stories:** those pages show a card instead,
-  with nothing playing behind it. A link to a reel opens that one post.
+- **Instagram home feed:** a card takes its place, with a **Show feed anyway**
+  button that lasts until you close the tab. Reels in the feed and the Reels
+  menu entry are hidden too.
+- **Instagram Reels, Explore and Stories pages:** a card instead, with nothing
+  playing behind it. Explore keeps its search box, since Instagram's Search
+  opens there. A link to a reel opens that one post.
 
-Instagram's home feed, Stories tray and reels in the feed, and X's For you
-timeline, Explore, trends and Who to follow, are in the menu and still being
-checked on signed-in accounts.
+Instagram's Stories tray, and X's For you timeline, Explore, trends and Who to
+follow, are in the menu and still being checked on live accounts.
 
 ## Install
 

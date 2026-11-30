@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Take Back Focus",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Hides feeds, Reels, Shorts and recommendations on Facebook, YouTube and Instagram, each with its own switch.",
   "icons": {
     "16": "icons/icon-16.png",
