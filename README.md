@@ -24,7 +24,7 @@ without a reload.
 
 ## Build
 
-Needs Node.js and `zip`.
+Needs Node.js 20.11 or later and `zip`.
 
 ```sh
 npm install
