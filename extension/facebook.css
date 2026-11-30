@@ -1,0 +1,116 @@
+/* ===== Take Back Focus on Facebook =====
+ *
+ * facebook.js adds one of these classes to <html> depending on the current
+ * page, so every rule here is scoped to where it should apply.
+ */
+
+/* ---- Home feed blocking ---- */
+
+/* Facebook's home has no stable [role="feed"] and its class names are
+ * obfuscated, so hide every direct child of main except our placeholder. This
+ * survives Facebook's constant re-rendering. */
+html.tbf-block-feed [role="main"] > *:not(.tbf-placeholder) {
+  display: none !important;
+}
+
+/* The card that replaces the feed, and the one over Reels and Stories pages.
+ * Facebook's own theme variables keep it in step with Facebook's light/dark
+ * setting, which is independent of the OS. */
+.tbf-card {
+  box-sizing: border-box;
+  max-width: 500px;
+  margin: 24px auto;
+  padding: 32px 28px;
+  border-radius: 12px;
+  background: var(--card-background, #ffffff);
+  box-shadow: 0 1px 2px var(--shadow-2, rgba(0, 0, 0, 0.2));
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  text-align: center;
+  color: var(--primary-text, #080809);
+}
+
+.tbf-card h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: inherit;
+}
+
+.tbf-card p {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--secondary-text, #65686c);
+}
+
+.tbf-card p:last-child {
+  margin-bottom: 0;
+}
+
+.tbf-bypass {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  background: var(--secondary-button-background, #e2e5e9);
+  color: var(--secondary-button-text, #080809);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+
+.tbf-bypass:hover {
+  filter: brightness(0.95);
+}
+
+.tbf-bypass:focus-visible {
+  outline: 2px solid var(--accent, #0866ff);
+  outline-offset: 2px;
+}
+
+/* ---- Reels and Stories ---- */
+
+/* The Reels tab, in the top bar and in the left column. */
+html.tbf-block-reels li:has(a[href*="/reel/?s=tab"]) {
+  display: none !important;
+}
+
+/* Reels in the feed: hide the whole post that holds them. Feed posts are the
+ * elements labelled by their own heading. */
+html.tbf-block-reels [role="main"] [aria-labelledby]:has(a[href^="/reel/"]) {
+  display: none !important;
+}
+
+/* The Stories tray at the top of the feed. */
+html.tbf-block-stories [role="main"] [role="region"]:has(a[href^="/stories/"]) {
+  display: none !important;
+}
+
+/* Covers a Reels or Stories page below Facebook's top bar. */
+.tbf-overlay {
+  position: fixed;
+  inset: var(--header-height, 56px) 0 0 0;
+  z-index: 2147483000;
+  overflow: auto;
+  padding-top: 24px;
+  background: var(--web-wash, #f0f2f5);
+}
+
+/* ---- Messages page decluttering ---- */
+
+/* The top bar with links to the rest of Facebook. */
+html.tbf-messages [role="banner"] {
+  display: none !important;
+}
+
+/* Reclaim the space the hidden bar leaves behind. Facebook lays Messages out
+ * around a fixed top bar whose height it stores in --header-height: container
+ * heights are calc(100vh - that) and the app is pushed down by that. Forcing
+ * it to 0 makes Facebook's own layout math close the gap. It must be set on
+ * every element because Facebook redefines the variable on an inner wrapper,
+ * which would otherwise shadow a root-level override. */
+html.tbf-messages,
+html.tbf-messages * {
+  --header-height: 0px !important;
+}

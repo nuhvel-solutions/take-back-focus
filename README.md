@@ -1,0 +1,58 @@
+# Take Back Focus
+
+A browser extension that hides the parts of Facebook and YouTube made to keep
+you scrolling, and leaves everything else alone. Each part has its own switch
+in the toolbar menu, all on by default, and a change applies to open tabs
+without a reload.
+
+- **Facebook home feed:** a card takes its place, with a **Show feed anyway**
+  button that lasts until you close the tab.
+- **Facebook Reels:** the Reels tab and Reels in the feed are hidden, and
+  Reels pages are covered by a card.
+- **Facebook Stories:** the Stories tray is hidden, and Stories pages are
+  covered by a card.
+- **Facebook's top bar on Messages:** removed, so Messages fills the window.
+- **YouTube Shorts:** Shorts shelves, Shorts in results and the Shorts menu
+  entry are hidden. A `/shorts/<id>` link opens as a normal video.
+- **YouTube home recommendations:** the home grid is replaced by a note.
+
+## Install
+
+- **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/take-back-focus/)
+- **Chrome, Edge, Brave and other Chromium browsers:** not in the stores yet;
+  build it and load it unpacked as below.
+
+## Build
+
+Needs Node.js and `zip`.
+
+```sh
+npm install
+npm run build
+```
+
+This writes `dist/chrome/`, `dist/firefox/` and a zip of each.
+
+To load the unpacked extension:
+
+- **Chrome, Edge, Brave:** open `chrome://extensions`, turn on Developer mode,
+  click **Load unpacked** and pick `dist/chrome`.
+- **Firefox:** open `about:debugging#/runtime/this-firefox`, click **Load
+  Temporary Add-on** and pick `dist/firefox/manifest.json`.
+
+The extension itself is plain JavaScript and CSS in `extension/`.
+
+## Privacy
+
+It asks only for `storage` (to keep your switches) and access to
+`*.facebook.com` and `www.youtube.com`. It collects nothing. See the
+[privacy policy](https://takebackfocus.nuhvel.solutions/privacy/).
+
+## Contributing
+
+Issues are welcome. Facebook and YouTube change their pages often; if
+something slips through, open an issue saying which page and browser.
+
+## License
+
+[MIT](LICENSE)

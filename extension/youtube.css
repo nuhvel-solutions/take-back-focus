@@ -1,0 +1,50 @@
+/* ===== Take Back Focus on YouTube =====
+ *
+ * youtube.js adds these classes to <html> while the matching switch is on.
+ */
+
+/* ---- Shorts ---- */
+
+/* The Shorts entry in the side menu, open or collapsed. */
+html.tbf-yt-shorts ytd-guide-entry-renderer:has(a[href^="/shorts"]),
+html.tbf-yt-shorts ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]),
+/* Shorts shelves on home, in search results and next to videos. */
+html.tbf-yt-shorts ytd-reel-shelf-renderer,
+html.tbf-yt-shorts ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html.tbf-yt-shorts grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+/* A single Short in a list of videos. */
+html.tbf-yt-shorts ytd-video-renderer:has(a[href^="/shorts/"]),
+html.tbf-yt-shorts ytd-rich-item-renderer:has(a[href^="/shorts/"]) {
+  display: none !important;
+}
+
+/* ---- Home recommendations ---- */
+
+html.tbf-yt-home ytd-browse[page-subtype="home"] ytd-rich-grid-renderer {
+  display: none !important;
+}
+
+/* A note in their place, in YouTube's own colours so it follows its theme. */
+html.tbf-yt-home ytd-browse[page-subtype="home"] #primary::before,
+html.tbf-yt-home ytd-browse[page-subtype="home"] #primary::after {
+  display: block;
+  text-align: center;
+  font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+html.tbf-yt-home ytd-browse[page-subtype="home"] #primary::before {
+  content: "Recommendations hidden";
+  margin-top: 96px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--yt-spec-text-primary, #0f0f0f);
+}
+
+html.tbf-yt-home ytd-browse[page-subtype="home"] #primary::after {
+  content: "Take Back Focus is keeping YouTube's home page out of the way. Search for what you came for.";
+  margin: 8px auto 0;
+  max-width: 420px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--yt-spec-text-secondary, #606060);
+}
