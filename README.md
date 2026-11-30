@@ -1,8 +1,8 @@
 # Take Back Focus
 
-A browser extension that hides the parts of Facebook and YouTube made to keep
-you scrolling, and leaves everything else alone. Each part has its own switch
-in the toolbar menu, all on by default, and a change applies to open tabs
+A browser extension that hides the parts of Facebook, YouTube and Instagram made
+to keep you scrolling, and leaves everything else alone. Each part has its own
+switch in the toolbar menu, on by default except YouTube comments, and a change applies to open tabs
 without a reload.
 
 - **Facebook home feed:** a card takes its place, with a **Show feed anyway**
@@ -15,6 +15,16 @@ without a reload.
 - **YouTube Shorts:** Shorts shelves, Shorts in results and the Shorts menu
   entry are hidden. A `/shorts/<id>` link opens as a normal video.
 - **YouTube home recommendations:** the home grid is replaced by a note.
+- **YouTube watch page:** the suggestions next to a video, the wall of videos
+  and the creator's tiles at the end, and autoplay of the next video (the
+  countdown is cancelled; a playlist you picked plays on). Comments have a
+  switch too, off by default.
+- **Instagram Reels, Explore and Stories:** those pages show a card instead,
+  with nothing playing behind it. A link to a reel opens that one post.
+
+Instagram's home feed, Stories tray and reels in the feed, and X's For you
+timeline, Explore, trends and Who to follow, are in the menu and still being
+checked on signed-in accounts.
 
 ## Install
 
@@ -45,12 +55,14 @@ The extension itself is plain JavaScript and CSS in `extension/`.
 ## Privacy
 
 It asks only for `storage` (to keep your switches) and access to
-`*.facebook.com` and `www.youtube.com`. It collects nothing. See the
+`*.facebook.com`, `www.youtube.com`, `www.instagram.com` and `x.com`. It
+collects nothing. On x.com it sets X's own saved Home tab to Following in your
+browser. See the
 [privacy policy](https://takebackfocus.nuhvel.solutions/privacy/).
 
 ## Contributing
 
-Issues are welcome. Facebook and YouTube change their pages often; if
+Issues are welcome. The sites change their pages often; if
 something slips through, open an issue saying which page and browser.
 
 ## License

@@ -1,0 +1,80 @@
+/* ===== Take Back Focus on Instagram =====
+ *
+ * instagram.js adds these classes to <html> while the matching switch is on
+ * and, for the cover, on the page it applies to.
+ */
+
+/* Home, Reels and Explore pages: everything in <main> but the card. */
+html.tbf-ig-cover main > *:not(.tbf-placeholder) {
+  display: none !important;
+}
+
+/* Covers a Stories page whole; Back leaves it. */
+.tbf-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  overflow: auto;
+  padding-top: 15vh;
+  background: rgb(var(--ig-secondary-background, 250, 250, 250));
+}
+
+/* The Reels and Explore entries in the side menu. */
+html.tbf-ig-reels a[href="/reels/"],
+html.tbf-ig-explore a[href="/explore/"],
+/* Reels in the home feed, and the Stories tray found by instagram.js. */
+html.tbf-ig-home.tbf-ig-reels main article:has(a[href*="/reel/"]),
+html.tbf-ig-home .tbf-ig-tray {
+  display: none !important;
+}
+
+/* The card, in Instagram's own colours so it follows its theme. Instagram
+ * keeps them as bare r, g, b values. */
+.tbf-card {
+  box-sizing: border-box;
+  max-width: 470px;
+  margin: 48px auto;
+  padding: 32px 28px;
+  border: 1px solid rgb(var(--ig-separator, 219, 219, 219));
+  border-radius: 12px;
+  background: rgb(var(--ig-primary-background, 255, 255, 255));
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  text-align: center;
+  color: rgb(var(--ig-primary-text, 0, 0, 0));
+}
+
+.tbf-card h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: inherit;
+}
+
+.tbf-card p {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: rgb(var(--ig-secondary-text, 115, 115, 115));
+}
+
+.tbf-card p:last-child {
+  margin-bottom: 0;
+}
+
+.tbf-bypass {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  background: rgb(var(--ig-secondary-button-background, 239, 239, 239));
+  color: rgb(var(--ig-primary-text, 0, 0, 0));
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+
+.tbf-bypass:focus-visible {
+  outline: 2px solid rgb(var(--ig-focus-stroke, 0, 149, 246));
+  outline-offset: 2px;
+}

@@ -27,6 +27,29 @@ watchSettings((settings) => {
   for (const input of list.querySelectorAll("input")) input.checked = settings[input.dataset.key];
 });
 
+// Firefox and Safari let people turn a site off, and Firefox doesn't grant a
+// site added in an update. Ask for the sites the blockers can't reach yet.
+const SITES = { Instagram: "https://www.instagram.com/*", X: "https://x.com/*" };
+const allow = document.getElementById("allow");
+let missing = [];
+
+async function showAllow() {
+  missing = [];
+  for (const [site, origin] of Object.entries(SITES)) {
+    if (!(await api.permissions.contains({ origins: [origin] }))) missing.push(site);
+  }
+  const sites = missing.join(" and ");
+  allow.querySelector("span").textContent = `Take Back Focus can't reach ${sites} yet, so ${missing.length > 1 ? "their" : "its"} switches do nothing.`;
+  allow.querySelector("button").textContent = `Allow on ${sites}`;
+  allow.hidden = missing.length === 0;
+}
+
+// Firefox closes the menu while it asks; the request carries on.
+allow.querySelector("button").addEventListener("click", () => {
+  api.permissions.request({ origins: missing.map((site) => SITES[site]) }).catch(() => {}).then(showAllow);
+});
+showAllow();
+
 // Each browser's store review page, by the scheme of extension pages there.
 // A browser with no store listing yet gets no "Rate it" link.
 const REVIEW_PAGES = {

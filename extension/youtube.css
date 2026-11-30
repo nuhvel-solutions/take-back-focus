@@ -48,3 +48,19 @@ html.tbf-yt-home ytd-browse[page-subtype="home"] #primary::after {
   line-height: 1.4;
   color: var(--yt-spec-text-secondary, #606060);
 }
+
+/* ---- Watch page ---- */
+
+/* The suggestions next to a video, or below it in a narrow window. A playlist,
+ * live chat and the description panels share the column and stay. */
+html.tbf-yt-sidebar ytd-watch-flexy #related,
+/* The wall of videos when a video ends, the creator's end-screen tiles, and
+ * the older players' end screen. */
+html.tbf-yt-endscreen .ytp-fullscreen-grid,
+html.tbf-yt-endscreen .ytp-ce-element,
+html.tbf-yt-endscreen .html5-endscreen,
+/* Comments under a video, and in the panel a narrow window opens them in. */
+html.tbf-yt-comments ytd-watch-flexy ytd-comments#comments,
+html.tbf-yt-comments ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] {
+  display: none !important;
+}

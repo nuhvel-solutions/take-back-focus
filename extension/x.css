@@ -1,0 +1,76 @@
+/* ===== Take Back Focus on X =====
+ *
+ * x.js adds these classes to <html> while the matching switch is on and, for
+ * the cover, on Explore pages.
+ */
+
+/* Explore pages: everything in <main> but the card. */
+html.tbf-x-cover main > *:not(.tbf-placeholder) {
+  display: none !important;
+}
+
+/* The trends and Who to follow boxes in the side column, found by where
+ * their links go. A box holding the search field stays. The Explore entry in
+ * the menu stays too: in a narrow window it is the way to search, and the
+ * card on Explore has a search field. */
+html.tbf-x-explore aside:has(a[href^="/explore/"], a[href^="/i/trends"], a[href^="/i/trending/"]):not(:has(input)),
+html.tbf-x-follow aside:has(a[href^="/i/connect_people"]):not(:has(input)) {
+  display: none !important;
+}
+
+/* The card, in X's light and dark colours. */
+.tbf-card {
+  box-sizing: border-box;
+  max-width: 470px;
+  margin: 48px auto;
+  padding: 32px 28px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  text-align: center;
+  color: inherit;
+}
+
+.tbf-card h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: inherit;
+}
+
+.tbf-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  opacity: 0.7;
+}
+
+.tbf-search {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.tbf-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 14px;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 9999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+}
+
+.tbf-search button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 9999px;
+  background: rgb(29, 155, 240);
+  color: #ffffff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}

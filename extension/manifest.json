@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Take Back Focus",
-  "version": "1.0.1",
-  "description": "Hides the Facebook feed, Reels and Stories, Facebook's top bar on Messages, and YouTube Shorts and home recommendations.",
+  "version": "1.1.0",
+  "description": "Hides feeds, Reels, Shorts and recommendations on Facebook, YouTube and Instagram, each with its own switch.",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
@@ -45,6 +45,32 @@
       ],
       "css": [
         "youtube.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "settings.js",
+        "instagram.js"
+      ],
+      "css": [
+        "instagram.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://x.com/*"
+      ],
+      "js": [
+        "settings.js",
+        "x.js"
+      ],
+      "css": [
+        "x.css"
       ],
       "run_at": "document_start"
     }
