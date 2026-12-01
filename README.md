@@ -1,7 +1,7 @@
 # Take Back Focus
 
-A browser extension that hides the parts of Facebook, YouTube and Instagram made
-to keep you scrolling, and leaves everything else alone. Each part has its own
+A browser extension that hides the parts of Facebook, YouTube, Instagram and X
+made to keep you scrolling, and leaves everything else alone. Each part has its own
 switch in the toolbar menu, on by default except YouTube comments, and a change applies to open tabs
 without a reload.
 
@@ -26,8 +26,13 @@ without a reload.
   playing behind it. Explore keeps its search box, since Instagram's Search
   opens there. A link to a reel opens that one post.
 
-Instagram's Stories tray, and X's For you timeline, Explore, trends and Who to
-follow, are in the menu and still being checked on live accounts.
+- **X:** while **For you** is the picked Home tab, a card takes the place of
+  its timeline; Following, one tab over, is untouched. Explore pages show a card
+  with their own search field, and the trends, Today's News and Who to follow
+  boxes are gone from the side column.
+
+Instagram's Stories tray is in the menu and still being checked on a live
+account.
 
 ## Install
 
@@ -59,8 +64,7 @@ The extension itself is plain JavaScript and CSS in `extension/`.
 
 It asks only for `storage` (to keep your switches) and access to
 `*.facebook.com`, `www.youtube.com`, `www.instagram.com` and `x.com`. It
-collects nothing. On x.com it sets X's own saved Home tab to Following in your
-browser. See the
+collects nothing. See the
 [privacy policy](https://takebackfocus.nuhvel.solutions/privacy/).
 
 ## Contributing

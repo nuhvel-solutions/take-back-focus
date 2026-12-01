@@ -1,7 +1,8 @@
 /* ===== Take Back Focus on X =====
  *
- * x.js adds these classes to <html> while the matching switch is on and, for
- * the cover, on Explore pages.
+ * x.js adds these classes to <html> while the matching switch is on; the
+ * cover only on Explore pages, and tbf-x-foryou only while Home's first tab
+ * (For you) is picked.
  */
 
 /* Explore pages: everything in <main> but the card. */
@@ -9,11 +10,22 @@ html.tbf-x-cover main > *:not(.tbf-placeholder) {
   display: none !important;
 }
 
-/* The trends and Who to follow boxes in the side column, found by where
- * their links go. A box holding the search field stays. The Explore entry in
- * the menu stays too: in a narrow window it is the way to search, and the
- * card on Explore has a search field. */
+/* The For you timeline while its tab is picked; x.js puts the card before it. */
+html.tbf-x-foryou [data-testid="primaryColumn"] section[role="region"] {
+  display: none !important;
+}
+
+/* The side column's trends, Today's News and Who to follow cards, with the
+ * card around each. Never a box holding the search field. The Explore entry in
+ * the menu stays: in a narrow window it is the way to search, and the card on
+ * Explore has a search field. The aside rules cover X's signed-out app, which
+ * has no data-testid. */
+html.tbf-x-explore [data-testid="news_sidebar"]:not(:has(input)),
+html.tbf-x-explore [data-testid="sidebarColumn"] div:has(> [data-testid="news_sidebar"]):not(:has(input)),
+html.tbf-x-explore [data-testid="sidebarColumn"] section:has([data-testid="trend"]):not(:has(input)),
+html.tbf-x-explore [data-testid="sidebarColumn"] div:has(> section [data-testid="trend"]):not(:has(input)),
 html.tbf-x-explore aside:has(a[href^="/explore/"], a[href^="/i/trends"], a[href^="/i/trending/"]):not(:has(input)),
+html.tbf-x-follow [data-testid="sidebarColumn"] div:has(> aside a[href^="/i/connect_people"]):not(:has(input)),
 html.tbf-x-follow aside:has(a[href^="/i/connect_people"]):not(:has(input)) {
   display: none !important;
 }

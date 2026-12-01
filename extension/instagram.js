@@ -46,8 +46,8 @@
   // Instagram turns /reel/<id>/ into the swipe feed, so both addresses go.
   // A reel's address that follows another swipe feed address is the user
   // swiping, which stays covered. Only once the switches are read: leaving the
-  // page can't be undone. Not twice for one reel within seconds, in case
-  // Instagram ever sends /p/ back.
+  // page can't be undone. At most twice for one reel within 10 seconds, in
+  // case Instagram ever sends /p/ back.
   const REEL_KEY = "tbf_ig_reel_opened";
   let lastPath = null;
   function leaveReels() {
@@ -58,9 +58,11 @@
     lastPath = p;
     if (!settings.instagramReels || !match || swiping) return;
     try {
-      const [id, at] = (sessionStorage.getItem(REEL_KEY) ?? "").split(" ");
-      if (id === match[1] && Date.now() - Number(at) < 5000) return;
-      sessionStorage.setItem(REEL_KEY, match[1] + " " + Date.now());
+      const [id, at, count] = (sessionStorage.getItem(REEL_KEY) ?? "").split(" ");
+      const recent = id === match[1] && Date.now() - Number(at) < 10000;
+      const times = Number(count) || 1;
+      if (recent && times >= 2) return;
+      sessionStorage.setItem(REEL_KEY, [match[1], recent ? at : Date.now(), recent ? times + 1 : 1].join(" "));
     } catch (e) {
       /* storage disabled: redirect anyway */
     }
